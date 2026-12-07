@@ -355,6 +355,16 @@ input[type=email],input[type=password]{width:100%;font:inherit;font-size:18px;co
 .regua__leg{font-size:11.5px;line-height:1.3;text-align:center;color:#FBEEE5;min-height:30px}
 .regua__leg b{display:block;font-size:13px;color:#E7C972}
 @media (max-width:560px){.regua__fases{display:none}.regua__n{font-size:13px}.regua__leg{font-size:10.5px}}
+.regua__tubo{position:relative}
+.regua__seta{position:absolute;z-index:2;left:-16px;width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:15px solid #FFFFFF;bottom:calc(var(--rp,0) * 100% / 9 - 100% / 18 - 9px);opacity:0;transition:bottom .7s cubic-bezier(.3,1.4,.5,1),opacity .3s;filter:drop-shadow(0 0 4px rgba(231,201,114,.8))}
+.regua--ativa .regua__seta{opacity:1}
+.regua__n{transition:background .5s,transform .5s,box-shadow .5s}
+.regua__n.chegou{animation:regc .9s ease-out}
+@keyframes regc{0%{transform:scale(1.45)}60%{transform:scale(1.05)}100%{transform:scale(1.12)}}
+.zap__ficha{align-self:center;margin:6px 0 4px}
+.zap__ficha button{font:inherit;font-size:15.5px;font-weight:700;color:#fff;background:#B04A1C;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:0 4px 14px rgba(176,74,28,.35);animation:fichap 1.8s infinite}
+.zap__ficha button:hover{background:#E5662C}
+@keyframes fichap{0%,100%{box-shadow:0 4px 14px rgba(176,74,28,.35)}50%{box-shadow:0 4px 22px rgba(229,102,44,.65)}}
 @media print{.regua{display:none}}
 .mentorx--regua{grid-template-columns:96px minmax(0,1.55fr) minmax(0,1fr)}
 .mentorx--regua .regua{height:min(78vh,760px);min-height:520px;border-radius:22px;box-shadow:0 10px 30px rgba(42,33,28,.12);border:0}
@@ -365,6 +375,7 @@ input[type=email],input[type=password]{width:100%;font:inherit;font-size:18px;co
  .mentorx--regua .regua__fases{display:none}
  .mentorx--regua .regua__tubo{flex-direction:row;background:linear-gradient(to right,#C8372A 0%,#E5662C 22%,#E7B43A 45%,#B5C24A 68%,#3E8E41 100%)}
  .mentorx--regua .regua__n{font-size:13px}
+ .mentorx--regua .regua__seta{left:calc(var(--rp,0) * 100% / 9 - 100% / 18 - 9px);bottom:auto;top:-12px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #E7C972;border-bottom:0;transition:left .7s cubic-bezier(.3,1.4,.5,1),opacity .3s}
  .mentorx--regua .regua__n.ok:after{right:2px;top:1px;font-size:9px}
  .mentorx--regua .regua__leg{min-height:0;min-width:66px;text-align:left}
 }
@@ -532,7 +543,7 @@ a.mat:hover{border-color:var(--lar);box-shadow:0 6px 18px rgba(42,33,28,.10)}
 <p class="capa__l">Uma conversa, por perguntas, até o nível PMRL do assistente da Varnelo (Atividade 2) ou de uma iniciativa do seu trabalho, com uma prova para cada decisão e o papel da IA em cada nível.</p></section>
 <form class="entrada" data-entrada hidden><label for="nome">O seu nome</label><input id="nome" name="nome" autocomplete="name" maxlength="80" placeholder="Nome e sobrenome" required><button type="submit">Começar</button>
 <p>Sem senha: o nome identifica a sua conversa neste navegador. Não escreva dados sensíveis nem nomes de colegas ou clientes.</p></form>
-<div class="mentorx mentorx--regua"><aside class="regua" data-regua aria-label="Régua PMRL: em que nível a conversa está"><div class="regua__tit">PMRL</div><div class="regua__corpo"><div class="regua__fases"><div class="regua__fase"><span>Exploração</span></div><div class="regua__fase"><span>Entrega</span></div><div class="regua__fase"><span>Escala</span></div></div><div class="regua__tubo"><div class="regua__n" data-n="1">1</div><div class="regua__n" data-n="2">2</div><div class="regua__n" data-n="3">3</div><div class="regua__n" data-n="4">4</div><div class="regua__n" data-n="5">5</div><div class="regua__n" data-n="6">6</div><div class="regua__n" data-n="7">7</div><div class="regua__n" data-n="8">8</div><div class="regua__n" data-n="9">9</div></div></div><div class="regua__leg" data-regua-leg>Os nove níveis</div></aside><div class="zap" data-mentor><header class="zap__topo"><span class="zap__av" style="background:#B5781E"><svg
+<div class="mentorx mentorx--regua"><aside class="regua" data-regua aria-label="Régua PMRL: em que nível a conversa está"><div class="regua__tit">PMRL</div><div class="regua__corpo"><div class="regua__fases"><div class="regua__fase"><span>Exploração</span></div><div class="regua__fase"><span>Entrega</span></div><div class="regua__fase"><span>Escala</span></div></div><div class="regua__tubo"><div class="regua__seta" data-regua-seta aria-hidden="true"></div><div class="regua__n" data-n="1">1</div><div class="regua__n" data-n="2">2</div><div class="regua__n" data-n="3">3</div><div class="regua__n" data-n="4">4</div><div class="regua__n" data-n="5">5</div><div class="regua__n" data-n="6">6</div><div class="regua__n" data-n="7">7</div><div class="regua__n" data-n="8">8</div><div class="regua__n" data-n="9">9</div></div></div><div class="regua__leg" data-regua-leg>Os nove níveis</div></aside><div class="zap" data-mentor><header class="zap__topo"><span class="zap__av" style="background:#B5781E"><svg
   class="lucide lucide-gauge"
   xmlns="http://www.w3.org/2000/svg"
   width="24" height="24"
@@ -546,7 +557,7 @@ a.mat:hover{border-color:var(--lar);box-shadow:0 6px 18px rgba(42,33,28,.10)}
   <path d="m12 14 4-4" />
   <path d="M3.34 19a10 10 0 1 1 17.32 0" />
 </svg></span><div><b>Mentor PMRL</b><i data-mentor-status>on-line · GNDIA</i></div><button type="button" class="zap__limpar" data-mentor-limpar>Limpar conversa</button></header>
-<div class="zap__fundo" data-mentor-lista aria-live="polite"></div><div class="zap__chips" data-mentor-chips><button type="button" data-chip="Avaliar o assistente da Varnelo (Atividade 2)">Avaliar o assistente da Varnelo (Atividade 2)</button><button type="button" data-chip="Explique a régua das nove decisões">Explique a régua das nove decisões</button><button type="button" data-chip="Monte a ficha do meu PMRL">Monte a ficha do meu PMRL</button><button type="button" data-chip="Quero avaliar uma iniciativa do meu trabalho">Quero avaliar uma iniciativa do meu trabalho</button></div>
+<div class="zap__fundo" data-mentor-lista aria-live="polite"></div><div class="zap__chips" data-mentor-chips><button type="button" data-chip="Avaliar o assistente da Varnelo (Atividade 2)" data-chip-inicio>Avaliar o assistente da Varnelo (Atividade 2)</button><button type="button" data-chip="Explique a régua das nove decisões">Explique a régua das nove decisões</button><button type="button" data-chip="Monte a ficha do meu PMRL">Monte a ficha do meu PMRL</button><button type="button" data-chip="Quero avaliar uma iniciativa do meu trabalho" data-chip-inicio>Quero avaliar uma iniciativa do meu trabalho</button></div>
 <form class="zap__barra" data-mentor-form><textarea rows="1" placeholder="Escreva uma mensagem" aria-label="A sua mensagem"></textarea><button type="submit" aria-label="Enviar"><svg
   class="lucide lucide-send-horizontal"
   xmlns="http://www.w3.org/2000/svg"

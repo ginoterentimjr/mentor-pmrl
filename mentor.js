@@ -48,13 +48,29 @@ function digitando(on){
 var p=ler(),hist=[],ocupado=false;
 var regua=document.querySelector("[data-regua]");
 function atualizarRegua(){
+  var inicio=hist.some(function(m){return m.papel!=="mentor"});
+  $("[data-chip-inicio]",chips).forEach(function(b){b.hidden=inicio});
   if(!regua)return;
   var agora=0,nivel=0;
   hist.forEach(function(m){if(m.papel!=="mentor")return;var t=String(m.texto||"").replace(/\*/g,"");
-    var a,re=/Analisando o PMRL (\d)/gi;while((a=re.exec(t)))agora=+a[1];
-    var r=/Resultado:\s*PMRL (\d)/i.exec(t);if(r)nivel=+r[1];});
+    var re=/Analisando o PMRL (\d)|Resultado:\s*PMRL (\d)/gi,a;
+    while((a=re.exec(t))){if(a[1]){agora=+a[1];nivel=0}else{nivel=+a[2];agora=0}}});
+  var fichaPos=-1,resPos=-1;hist.forEach(function(m,i){if(m.papel!=="mentor")return;var tx=String(m.texto||"");
+    if(/Resultado:\s*\**\s*PMRL \d/i.test(tx.replace(/\*/g,"")))resPos=i;
+    if(/Decis(õ|o)es avaliadas/i.test(tx))fichaPos=i;});
+  var bf=lista.querySelector("[data-ver-ficha]");
+  var mostrar=nivel&&resPos>fichaPos&&!ocupado&&hist.length&&hist[hist.length-1].papel==="mentor";
+  if(mostrar&&!bf){bf=document.createElement("div");bf.className="zap__ficha";bf.setAttribute("data-ver-ficha","");
+    bf.innerHTML='<button type="button">Ver a ficha final</button>';
+    bf.querySelector("button").addEventListener("click",function(){bf.remove();falar("Ver a ficha final")});
+    lista.appendChild(bf);rolar()}
+  if(!mostrar&&bf)bf.remove();
+  var alvo=nivel||agora;
   $(".regua__n",regua).forEach(function(el){var n=+el.getAttribute("data-n");
-    el.classList.toggle("ok",(nivel?n<nivel:n<agora));el.classList.toggle("agora",!nivel&&n===agora);el.classList.toggle("nivel",n===nivel)});
+    el.classList.toggle("ok",n<alvo);el.classList.toggle("agora",!nivel&&n===agora);el.classList.toggle("nivel",n===nivel);
+    if(n===alvo&&regua.getAttribute("data-alvo")!==String(alvo)){el.classList.remove("chegou");void el.offsetWidth;el.classList.add("chegou")}});
+  regua.setAttribute("data-alvo",String(alvo));
+  regua.style.setProperty("--rp",alvo||0);regua.classList.toggle("regua--ativa",!!alvo);
   var leg=regua.querySelector("[data-regua-leg]");
   leg.innerHTML=nivel?"Nível<b>PMRL "+nivel+"</b>":(agora?"Analisando<b>PMRL "+agora+"</b>":"Os nove níveis");
 }
@@ -62,7 +78,7 @@ function atualizarRegua(){
 function ocupar(on){ocupado=on;botao.disabled=on;$("button",chips).forEach(function(b){b.disabled=on})}
 function falar(texto,abrindo){
   if(ocupado||!p)return;
-  if(!abrindo){hist.push({papel:"pessoa",texto:texto});balao("pessoa",texto)}
+  if(!abrindo){hist.push({papel:"pessoa",texto:texto});balao("pessoa",texto);atualizarRegua()}
   ocupar(true);digitando(true);
   chamar({acao:"mentor",id:p.id,nome:p.nome,mensagens:hist.slice(-30)}).then(function(r){
     digitando(false);ocupar(false);
