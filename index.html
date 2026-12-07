@@ -365,6 +365,10 @@ input[type=email],input[type=password]{width:100%;font:inherit;font-size:18px;co
 .zap__ficha button{font:inherit;font-size:15.5px;font-weight:700;color:#fff;background:#B04A1C;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:0 4px 14px rgba(176,74,28,.35);animation:fichap 1.8s infinite}
 .zap__ficha button:hover{background:#E5662C}
 @keyframes fichap{0%,100%{box-shadow:0 4px 14px rgba(176,74,28,.35)}50%{box-shadow:0 4px 22px rgba(229,102,44,.65)}}
+.zap__barra .zap__mic{background:#2F6B6F;transition:transform .2s,box-shadow .2s,background .2s}
+.zap__barra--ouvindo .zap__mic{background:#C8372A;animation:micp 1.2s infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(200,55,42,.45)}50%{box-shadow:0 0 0 9px rgba(200,55,42,0)}}
+.zap__ouvindo{font-size:12.5px;color:#C8372A;padding:0 16px 6px;background:#E7DCCD}
 @media print{.regua{display:none}}
 .mentorx--regua{grid-template-columns:96px minmax(0,1.55fr) minmax(0,1fr)}
 .mentorx--regua .regua{height:min(78vh,760px);min-height:520px;border-radius:22px;box-shadow:0 10px 30px rgba(42,33,28,.12);border:0}
@@ -558,7 +562,7 @@ a.mat:hover{border-color:var(--lar);box-shadow:0 6px 18px rgba(42,33,28,.10)}
   <path d="M3.34 19a10 10 0 1 1 17.32 0" />
 </svg></span><div><b>Mentor PMRL</b><i data-mentor-status>on-line · GNDIA</i></div><button type="button" class="zap__limpar" data-mentor-limpar>Limpar conversa</button></header>
 <div class="zap__fundo" data-mentor-lista aria-live="polite"></div><div class="zap__chips" data-mentor-chips><button type="button" data-chip="Avaliar o assistente da Varnelo (Atividade 2)" data-chip-inicio>Avaliar o assistente da Varnelo (Atividade 2)</button><button type="button" data-chip="Explique a régua das nove decisões">Explique a régua das nove decisões</button><button type="button" data-chip="Monte a ficha do meu PMRL">Monte a ficha do meu PMRL</button><button type="button" data-chip="Quero avaliar uma iniciativa do meu trabalho" data-chip-inicio>Quero avaliar uma iniciativa do meu trabalho</button></div>
-<form class="zap__barra" data-mentor-form><textarea rows="1" placeholder="Escreva uma mensagem" aria-label="A sua mensagem"></textarea><button type="submit" aria-label="Enviar"><svg
+<form class="zap__barra" data-mentor-form><textarea rows="1" placeholder="Escreva uma mensagem" aria-label="A sua mensagem"></textarea><button type="button" class="zap__mic" data-mentor-mic hidden aria-label="Falar em vez de escrever" title="Falar em vez de escrever"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg></button><button type="submit" aria-label="Enviar"><svg
   class="lucide lucide-send-horizontal"
   xmlns="http://www.w3.org/2000/svg"
   width="22" height="22"

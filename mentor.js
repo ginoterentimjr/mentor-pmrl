@@ -47,6 +47,29 @@ function digitando(on){
 }
 var p=ler(),hist=[],ocupado=false;
 var regua=document.querySelector("[data-regua]");
+/* ditado por voz: o navegador transcreve a fala no campo; a pessoa confere e envia */
+(function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=form.querySelector("[data-mentor-mic]");
+  if(!SR||!mic)return;
+  mic.hidden=false;
+  var rec=null,base="",ouvindo=false,aviso=null;
+  function parar(){if(rec){try{rec.stop()}catch(e){}}}
+  function estado(on){ouvindo=on;form.classList.toggle("zap__barra--ouvindo",on);
+    mic.setAttribute("aria-label",on?"Parar de ouvir":"Falar em vez de escrever");
+    if(on&&!aviso){aviso=document.createElement("div");aviso.className="zap__ouvindo";aviso.textContent="Ouvindo… fale com calma e toque no microfone para terminar. Depois confira o texto e envie.";form.parentNode.insertBefore(aviso,form)}
+    if(!on&&aviso){aviso.remove();aviso=null}}
+  mic.addEventListener("click",function(){
+    if(ouvindo){parar();return}
+    rec=new SR();rec.lang="pt-BR";rec.interimResults=true;rec.continuous=true;
+    base=campo.value?campo.value.replace(/\s*$/," "):"";
+    rec.onresult=function(ev){var fim="",meio="";for(var i=0;i<ev.results.length;i++){var r=ev.results[i];if(r.isFinal)fim+=r[0].transcript;else meio+=r[0].transcript}
+      campo.value=(base+fim+meio).replace(/\s+/g," ").replace(/^\s/,"");campo.dispatchEvent(new Event("input"))};
+    rec.onerror=function(ev){if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){campo.placeholder="Permita o microfone neste site para falar, ou escreva aqui."}};
+    rec.onend=function(){estado(false);rec=null;campo.focus()};
+    try{rec.start();estado(true)}catch(e){estado(false)}
+  });
+  form.addEventListener("submit",function(){if(ouvindo)parar()},true);
+})();
 function atualizarRegua(){
   var inicio=hist.some(function(m){return m.papel!=="mentor"});
   $("[data-chip-inicio]",chips).forEach(function(b){b.hidden=inicio});
