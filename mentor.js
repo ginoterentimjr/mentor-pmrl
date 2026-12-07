@@ -46,6 +46,19 @@ function digitando(on){
   if(!on&&el)el.remove();status.textContent=on?"digitando…":STATUS;
 }
 var p=ler(),hist=[],ocupado=false;
+var regua=raiz.querySelector("[data-regua]");
+function atualizarRegua(){
+  if(!regua)return;
+  var agora=0,nivel=0;
+  hist.forEach(function(m){if(m.papel!=="mentor")return;var t=String(m.texto||"").replace(/\*/g,"");
+    var a,re=/Analisando o PMRL (\d)/gi;while((a=re.exec(t)))agora=+a[1];
+    var r=/Resultado:\s*PMRL (\d)/i.exec(t);if(r)nivel=+r[1];});
+  $(".regua__n",regua).forEach(function(el){var n=+el.getAttribute("data-n");
+    el.classList.toggle("ok",(nivel?n<nivel:n<agora));el.classList.toggle("agora",!nivel&&n===agora);el.classList.toggle("nivel",n===nivel)});
+  var leg=regua.querySelector("[data-regua-leg]");
+  leg.innerHTML=nivel?"Nível<b>PMRL "+nivel+"</b>":(agora?"Analisando<b>PMRL "+agora+"</b>":"Os nove níveis");
+}
+
 function ocupar(on){ocupado=on;botao.disabled=on;$("button",chips).forEach(function(b){b.disabled=on})}
 function falar(texto,abrindo){
   if(ocupado||!p)return;
@@ -54,7 +67,7 @@ function falar(texto,abrindo){
   chamar({acao:"mentor",id:p.id,nome:p.nome,mensagens:hist.slice(-30)}).then(function(r){
     digitando(false);ocupar(false);
     if(!r||!r.ok){aviso(ERRO[(r&&r.erro)||"servico"]||ERRO.servico);if(!abrindo)hist.pop();return}
-    hist.push({papel:"mentor",texto:r.resposta});balao("mentor",r.resposta,hhmm(r.hora));
+    hist.push({papel:"mentor",texto:r.resposta});balao("mentor",r.resposta,hhmm(r.hora));atualizarRegua();
   }).catch(function(){digitando(false);ocupar(false);aviso(ERRO.rede);if(!abrindo)hist.pop()});
 }
 function marca(m){return (m.papel||"")+"|"+String(m.texto||"").slice(0,120)}
@@ -68,7 +81,7 @@ function iniciar(){
       var mk=null,desde=-1;try{mk=localStorage.getItem(K+":limpo")}catch(e){}
       if(mk){for(var i=r.mensagens.length-1;i>=0;i--){if(marca(r.mensagens[i])===mk){desde=i;break}}}
       if(desde>=0)aviso(AVISO_LIMPO);
-      r.mensagens.forEach(function(m,i){hist.push({papel:m.papel,texto:m.texto});if(i>desde)balao(m.papel,m.texto,hhmm(m.hora))});
+      r.mensagens.forEach(function(m,i){hist.push({papel:m.papel,texto:m.texto});if(i>desde)balao(m.papel,m.texto,hhmm(m.hora))});atualizarRegua();
     }else falar("",true);
   }).catch(function(){lista.innerHTML="";aviso(ERRO.rede)});
 }
