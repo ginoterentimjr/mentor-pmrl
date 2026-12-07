@@ -46,7 +46,7 @@ function digitando(on){
   if(!on&&el)el.remove();status.textContent=on?"digitando…":STATUS;
 }
 var p=ler(),hist=[],ocupado=false;
-var regua=raiz.querySelector("[data-regua]");
+var regua=document.querySelector("[data-regua]");
 function atualizarRegua(){
   if(!regua)return;
   var agora=0,nivel=0;
